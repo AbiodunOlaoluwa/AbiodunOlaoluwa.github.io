@@ -43,11 +43,11 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
   const paint = () => {
     const k = S.kept || 1200;
     if (cur <= 0) put(1200, 'people'); else if (cur === 1) put(k, k < 1200 ? 'people left' : 'people'); else if (cur === 2 || cur === 3) put(k, k < 1200 ? 'on your list' : 'people'); else if (cur === 4) put(1, 'best match'); else put(1, 'found');
-    links.forEach((a, i) => { a.classList.toggle('was', i < cur); i === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+    const nx = links[Math.max(cur, 0) + 1]; $('nx').href = nx ? nx.hash : '#demos'; links.forEach((a, i) => { a.classList.toggle('was', i < cur); i === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
   };
-  const fly = () => { const a = window.WHERE(), t = bar.querySelector('.tdot'), bx = bar.getBoundingClientRect(), left = innerWidth / 2 - bx.width / 2 + (t.offsetLeft), x = left + 7, y = innerHeight - 18 - bx.height / 2, d = document.createElement('i'); d.className = 'flyer'; document.body.append(d); t.style.opacity = 0;
+  const fly = () => { const a = window.WHERE(), t = bar.querySelector('.tdot'), bx = bar.getBoundingClientRect(), left = innerWidth / 2 - bx.width / 2 + (t.offsetLeft), x = left + 7, y = 12 + bx.height / 2, d = document.createElement('i'); d.className = 'flyer'; document.body.append(d); t.style.opacity = 0;
     const sx = Math.max(20, Math.min(innerWidth - 20, a[0])), sy = Math.max(-20, a[1]);
-    d.animate([{ transform: `translate(${sx}px,${sy}px) scale(1.3)` }, { transform: `translate(${(sx + x) / 2 + 60}px,${Math.min(sy, y) + (y - sy) * .3}px) scale(1.9)`, offset: .45 }, { transform: `translate(${x}px,${y}px) scale(1)` }], { duration: 850, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => { d.remove(); t.style.opacity = ''; t.animate([{ transform: 'scale(1.7)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.23,1,.32,1)' }); }; };
+    d.animate([{ transform: `translate(${sx}px,${sy}px) scale(1.3)` }, { transform: `translate(${(sx + x) / 2 + 40}px,${Math.max(sy, y) + 50}px) scale(1.9)`, offset: .45 }, { transform: `translate(${x}px,${y}px) scale(1)` }], { duration: 850, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => { d.remove(); t.style.opacity = ''; t.animate([{ transform: 'scale(1.7)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.23,1,.32,1)' }); }; };
   const look = () => { const m = innerHeight * .5; let c = -1; secs.forEach((x, i) => { if (x.getBoundingClientRect().top < m) c = i; }); const past = secs[secs.length - 1].getBoundingClientRect().bottom < m; const was = bar.classList.contains('show'); bar.classList.toggle('show', c >= 0 && !past); if (!was && c === 0 && cur < 0 && !calm && !S.flown) { S.flown = true; fly(); } if (c !== cur) { cur = c; paint(); } };
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); addEventListener('sifted', paint); addEventListener('judged', e => { S.judged = Math.max(S.judged || 0, e.detail); paint(); }); look(); paint();
 }
@@ -55,14 +55,14 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
 /* The yellow dot in the bar opens into the person */
 {
   const f = $('found'), S = window.SEARCH, t0 = performance.now();
-  const recap = () => { const bits = []; if (S.kept && S.kept < 1200) bits.push(`took 1,200 people down to ${S.kept.toLocaleString('en')}`); if (S.judged) bits.push(`practised on ${S.judged}`); if (S.wrote) bits.push('wrote a first line worth sending');
+  const recap = () => { const bits = []; if (S.kept && S.kept < 1200) bits.push(`took 1,200 people down to ${S.kept.toLocaleString('en')}`); if (S.judged) bits.push(`practised on ${S.judged} profile${S.judged > 1 ? 's' : ''}`); if (S.wrote) bits.push('got a first line ready to send');
     if (!bits.length) return; const m = Math.max(1, Math.round((performance.now() - t0) / 60000)), last = bits.pop(); $('recap').textContent = `In ${m} minute${m > 1 ? 's' : ''}, you ${bits.length ? bits.join(', ') + ' and ' : ''}${last}.`; $('recap').hidden = false; };
   addEventListener('sifted', () => { if (!f.classList.contains('shut')) recap(); }); addEventListener('judged', () => setTimeout(recap)); addEventListener('wrote', recap);
   if (calm) recap(); else {
     f.classList.add('shut');
     // Measured from the page position, because a clipped section doesn't count as visible.
     const go = () => { const r = f.getBoundingClientRect(); if (r.top < innerHeight * .35) {
-      const d = document.querySelector('.tdot').getBoundingClientRect(); f.style.setProperty('--ox', d.left + 7 - r.left + 'px'); f.style.setProperty('--oy', Math.max(40, Math.min(r.height - 20, d.top + 7 - r.top)) + 'px');
+      const d = document.querySelector('.tdot').getBoundingClientRect(); f.style.setProperty('--ox', d.left + 7 - r.left + 'px'); f.style.setProperty('--oy', Math.max(0, Math.min(r.height - 20, d.top + 7 - r.top)) + 'px');
       recap(); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('shut'))); removeEventListener('scroll', go); } };
     addEventListener('scroll', go, { passive: true }); go();
   }

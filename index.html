@@ -27,7 +27,7 @@
   <canvas id="crowdC" aria-hidden="true"></canvas>
   <div class="wrap hi">
     <h1>You need someone who can build AI tools. Let's find them.</h1>
-    <p class="lead">I'm Olaoluwa, an AI automation engineer in Lagos. I spent two years helping startups run searches like this one, and built tools for the slow parts. Here are 1,200 people, all but one of them made up. Run the search yourself, with small versions of the tools.</p>
+    <p class="lead">I'm Olaoluwa, an AI automation engineer in Lagos. For two years I helped startups run searches like this one, and built tools for the parts that took too long. One of these 1,200 dots is the person you need. The rest are made up. Go and find them, using small versions of my tools.</p>
     <div class="actions"><a class="btn" href="#plan">Start the search</a><a class="link" href="#found">Skip to who you find</a></div>
   </div>
 </section>
@@ -35,13 +35,15 @@
 <section id="plan" class="tool" data-step="Plan">
   <div class="wrap side">
     <div class="say"><h2>First, what should we expect?</h2>
-      <p>Every search starts with that question. I put the results of 95 finished projects in one place, so we could look at similar ones, tell clients what to expect, and set weekly targets we could realistically hit.</p>
-      <p>Set yours. The numbers are samples.</p></div>
+      <p class="do">Pick a role and a pace, and see what you'd tell the client.</p>
+      <p class="why">Clients ask that at kickoff, and a guess doesn't help anyone. I put the results of 95 finished sprints in one place, so we could look at similar ones, tell clients what to expect, and set weekly targets we could realistically hit.</p>
+      <p class="why">These are real results, rounded and with the names taken off. Each dot is one sprint. Three of the 95 are missing a number, so there are 92 in all.</p></div>
     <div class="win plan">
-      <div class="seg" role="radiogroup" aria-label="Type of role"><label><input type="radio" name="role" value="0" checked><span>Engineering</span></label><label><input type="radio" name="role" value="1"><span>Marketing</span></label><label><input type="radio" name="role" value="2"><span>Operations</span></label></div>
-      <label class="rng" for="per"><span>People we contact each week</span><output id="perO" for="per">40</output></label>
-      <input type="range" id="per" min="10" max="100" step="5" value="40">
-      <div class="strip" id="strip" aria-hidden="true"></div><div class="axis"><span>Fewer agree to a call</span><span>More agree</span></div>
+      <div class="seg" role="radiogroup" aria-label="Type of role"><label><input type="radio" name="role" value="0" checked><span>Software</span></label><label><input type="radio" name="role" value="1"><span>Hardware</span></label><label><input type="radio" name="role" value="2"><span>Sales &amp; marketing</span></label><label><input type="radio" name="role" value="3"><span>Product &amp; ops</span></label></div>
+      <label class="rng" for="per"><span>People we contact each week</span><output id="perO" for="per">25</output></label>
+      <input type="range" id="per" min="10" max="80" step="5" value="25">
+      <div class="strip" id="strip" aria-hidden="true"></div><div class="axis"><span>0%</span><span>share who took a first call</span><span>30% or more</span></div>
+      <p class="basis" id="basis"></p>
       <p class="tell">What you'd tell the client</p><blockquote id="tell" aria-live="polite"></blockquote>
     </div>
   </div>
@@ -50,7 +52,8 @@
 <section id="work" class="tool sun" data-step="Sift">
   <div class="wrap">
     <div class="say"><h2>Now go through all 1,200</h2>
-      <p>Someone on our team used to open every profile. I built a process where simple rules take out the clear mismatches, AI reads the rest, and one of us reads what's left. The AI had a habit of crediting people with whatever their employer does. Run it, then turn off "Ask for evidence" and see who gets through.</p></div>
+      <div><p class="do">Run it, then turn off "Ask for evidence" and see who gets through.</p>
+      <p class="why">People on our team used to open every profile by hand, and a search could start with more than a thousand. I built a process where simple rules take out the clear mismatches, AI reads the rest, and a person reads what's left. The AI had one bad habit: it gave people credit for whatever their employer does.</p></div></div>
     <div class="win sift">
       <div class="ctl">
         <fieldset><legend>Rules</legend>
@@ -71,7 +74,8 @@
 <section id="judge" class="tool sky" data-step="Judge">
   <div class="wrap">
     <div class="say split"><h2>Before you choose, practise on three</h2>
-      <p>The people left on your list need a person's judgement, and that takes practice. I turned more than 100 of our past projects into a game where you see the profile, make the call, then find out what the team decided. The team plans to use it from 2027. Your turn.</p></div>
+      <div><p class="do">Read each profile, make the call, then see what the team decided.</p>
+      <p class="why">Everyone left on your list looks good on paper, so choosing between them is the hard part. Our best examples were past decisions, spread across old spreadsheets. I turned more than 100 past sprints into this game, and the team plans to start using it in 2027.</p></div></div>
     <div class="pq" id="game" role="region" aria-label="Playable sample of the profile qualification game">
       <div class="pq-bar"><span class="logo" aria-hidden="true">PQ</span><b>Profile Qualification Game</b><span class="sample">Sample with made-up people</span></div>
       <div class="pq-body">
@@ -94,8 +98,9 @@
 <section id="ask" class="tool mint" data-step="Ask">
   <div class="wrap side">
     <div class="say"><h2>Stuck? Ask Bluey</h2>
-      <p>Say you're new, and a client asks for something you've never dealt with. You'd search Notion and the shared drive for an example, or wait for someone senior to be free. Bluey could read our project sheets, documents and meeting notes, so you could just ask.</p>
-      <p>It lived inside Google Chat, so there was no new app to open. It felt like messaging a teammate. We later found it cheaper to connect Claude to the tools we already used, so I shut it down. This is a small sample with made-up answers.</p></div>
+      <p class="do">Ask it how your search is going.</p>
+      <p class="why">Say you're new, and a client asks for something you've never dealt with. You could dig through Notion and the shared drive, or wait for someone senior to be free. Or you could ask Bluey, which could read our project sheets, documents and meeting notes.</p>
+      <p class="why">It lived inside Google Chat, so asking it felt like messaging a teammate. I shut it down when we found it was cheaper to connect Claude to the tools we already used. The answers here are made up, but this is how it worked.</p></div>
     <div class="win gchat">
       <div class="gtop"><span class="bot-av" aria-hidden="true">B</span><b>Bluey</b><span class="app">App</span></div>
       <div class="log" id="log" aria-live="polite"></div>
@@ -107,8 +112,8 @@
 <section id="write" class="tool" data-step="Write">
   <div class="wrap side flip">
     <div class="say"><h2>Your best match is in Lagos. Write to them.</h2>
-      <p>AI wrote the first line of our outreach, and early on it needed a lot of work. Over several projects, I worked our team lead's feedback back into the prompt until the lines got a lot better. It started as my own experiment, and the team has since taken it further.</p>
-      <p>Your turn. Keep applying the team lead's feedback until the line is ready to send.</p></div>
+      <p class="do">Apply the team lead's notes until the line is ready to send.</p>
+      <p class="why">AI wrote the opening line of our outreach, and the early ones needed a lot of work. Over several sprints I kept working our team lead's notes into the prompt until they were much better. It started as my own experiment, and the team has taken it further since.</p></div>
     <div class="win ice">
       <div class="person"><span class="tile" aria-hidden="true">OA</span><div><b>Olaoluwa Abiodun</b><p>AI automation engineer, Lagos</p><p>Built a chat assistant for the team, then shut it down when there was a cheaper way. Made a game for learning to judge a profile.</p></div></div>
       <p class="line" id="line" aria-live="polite"></p>
@@ -123,7 +128,7 @@
     <div class="ftext"><h2>Found one.</h2>
       <p class="lead">It's me. I picked the rules, so this was always going to happen. The evidence is real, though.</p>
       <p class="recap" id="recap" hidden></p>
-      <dl><div><dt><span>Builds AI tools that people use</span></dt><dd>The search above has small versions of five I worked on for my team. Three more are <a href="#demos">live below</a>.</dd></div>
+      <dl><div><dt><span>Builds AI tools that people use</span></dt><dd>The search above uses small versions of five I worked on: the planner, the sift, the game, Bluey and the opening lines. Three more are <a href="#demos">live below</a>.</dd></div>
         <div><dt><span>Works directly with clients</span></dt><dd>I took the sales calls for Rentyx, property-management software I built, and onboarded the firms that piloted it.</dd></div>
         <div><dt><span>Writes code</span></dt><dd>Mostly TypeScript and Python. Have a look on <a href="https://github.com/AbiodunOlaoluwa">GitHub</a>.</dd></div>
         <div><dt><span>Can work UK hours</span></dt><dd>Lagos is on UTC+1, an hour ahead of London in winter and the same time in summer.</dd></div></dl>
@@ -133,30 +138,45 @@
 </section>
 
 <section class="demos" id="demos"><div class="wrap">
-  <h2 class="big">Bigger things you can open</h2>
-  <p class="intro">They run on free hosting, so the first load can take up to a minute.</p>
-  <div class="trio">
-    <a class="demo wide" href="https://reply-desk-8rzb.onrender.com"><img src="img/reply-desk.jpg" width="1400" height="875" loading="lazy" alt="Reply Desk rejecting a draft that invented a price"><h3>Reply Desk</h3><p>Reply as a customer and watch each draft get checked before it goes out. This one made up a price, so the server sent it back.</p></a>
-    <a class="demo" href="https://cite-desk.onrender.com"><img src="img/cite-desk.jpg" width="1400" height="875" loading="lazy" alt="Cite Desk answering with the passage it used"><h3>Cite Desk</h3><p>Ask about outreach rules or Lagos tenancy law and see the paragraph behind the answer. On 56 test questions about outreach rules, the right passage was in the top five 89% of the time, up from 61% with keyword search alone. This hosted copy is lighter and gets 86%.</p></a>
-    <a class="demo" href="https://lead-engine-yqxv.onrender.com"><img src="img/lead-engine.jpg" width="1400" height="875" loading="lazy" alt="Lead Engine during a run"><h3>Lead Engine</h3><p>Turns messy directory pages into one contact list. If it can't point to where it read a phone number, the number is left out.</p></a>
+  <h2 class="big">AI makes things up. These three check for it.</h2>
+  <p class="intro">Try a small piece of each one here. The companies are made up, and I planted the mistakes so you can watch them get caught. The full demos run on free hosting, so the first load can take up to a minute.</p>
+  <div class="dk">
+    <div class="dh"><h3><button type="button" aria-expanded="true" aria-controls="dp0"><b>Reply Desk</b><span>Checks a reply before it goes out</span></button></h3>
+      <div class="dt"><p>It drafts replies to sales messages, then checks each draft against 14 rules. A draft that breaks one gets a single rewrite, and if that fails too, a person takes over. It's a rebuild of the system that answered WhatsApp replies for Rentyx.</p><a href="https://reply-desk-8rzb.onrender.com">Open Reply Desk<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+    <div class="dp win" id="dp0" role="region" aria-label="Reply Desk sample">
+      <p class="me">How much does it cost?</p>
+      <div class="dr" id="rd1"><b>First draft</b><p>It's $19 a month, and we can do a discount if you sign up this week. Want me to set it up?</p><ul></ul></div>
+      <div class="dr" id="rd2" hidden><b>Second draft</b><p>It's $29 a month for up to three users, and there's a 14-day free trial, no card needed. Would a trial on your own invoices be useful?</p><ul></ul></div>
+      <div class="da"><button class="btn" id="rdgo" type="button">Check the draft</button><span id="rdsay" aria-live="polite">Here's a first draft. Would you send it?</span></div></div>
+    <div class="dh"><h3><button type="button" aria-expanded="false" aria-controls="dp1"><b>Cite Desk</b><span>Shows the paragraph behind each answer</span></button></h3>
+      <div class="dt" hidden><p>Ask about outreach rules or Lagos tenancy law and it quotes the official text. On 56 test questions about outreach, this copy had the right passage in its top five 86% of the time. Keyword search alone managed 61%.</p><a href="https://cite-desk.onrender.com">Open Cite Desk<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+    <div class="dp win" id="dp1" role="region" aria-label="Cite Desk sample" hidden>
+      <div class="qs"><button type="button" aria-pressed="true">How quickly do I have to honour an unsubscribe request under CAN-SPAM?</button><button type="button" aria-pressed="false">What is the minimum wage in Germany?</button></div>
+      <div class="ans" id="cd" aria-live="polite"></div></div>
+    <div class="dh"><h3><button type="button" aria-expanded="false" aria-controls="dp2"><b>Lead Engine</b><span>Keeps only what the page really says</span></button></h3>
+      <div class="dt" hidden><p>It turns messy directory pages into one contact list for a sales team, and every detail has to point to the words it came from. It's a rebuild of the pipeline that found more than 11,000 contacts for Rentyx.</p><a href="https://lead-engine-yqxv.onrender.com">Open Lead Engine<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div></div>
+    <div class="dp win" id="dp2" role="region" aria-label="Lead Engine sample" hidden>
+      <b class="lb">The page</b><p class="pg">Our principal partner, <mark>ESV Kemisola T. Akinola</mark>, leads a team that handles property management, tenant screening. Write to <mark>kemisola [at] akinolarealty (dot) example</mark>.</p>
+      <b class="lb">Details to check</b><ul class="fd" id="le"><li><span>Name</span><b>ESV Kemisola T. Akinola</b><i></i></li><li><span>Email</span><b>kemisola@akinolarealty.example</b><i></i></li><li class="no"><span>Phone</span><b>0800 555 0199</b><i></i></li></ul>
+      <div class="da"><button class="btn" id="lego" type="button">Check it against the page</button><span id="lesay" aria-live="polite">One of these isn't on the page.</span></div></div>
   </div>
 </div></section>
 
 <section id="experience" class="wrap exp">
   <h2 class="big">What I've done</h2>
   <ol class="jobs">
-    <li><p class="when">Dec 2024 to Dec 2026</p><div><h3>Talent operations, Sourcing Sprints</h3><p>I joined as an intern and left as a talent scout. I was part of small teams running searches for early-stage US startups, and sourced more than 1,000 candidates. The tools above came out of that work.</p></div></li>
-    <li><p class="when">Oct 2024 to Nov 2026</p><div><h3>Founding AI engineer, Rentyx</h3><p>Property-management software for landlords and agents in Nigeria. I built the product, almost entirely in TypeScript, took the sales calls and onboarded the firms that piloted it. It had one AI assistant for looking up tenants and finances, another that drafted WhatsApp replies, and a ledger that traced every balance back to its payments. It's now offline.</p></div></li>
+    <li><p class="when">Dec 2024 to Dec 2026</p><div><h3>Talent operations, Sourcing Sprints</h3><p>I joined as an intern, became a graduate trainee and left as a talent scout. We ran search sprints for US startups in small teams, and I sourced more than 1,000 candidates. The tools in the search above came from problems we kept running into.</p></div></li>
+    <li><p class="when">Oct 2024 to Nov 2026</p><div><h3>Founding AI engineer, Rentyx</h3><p>Property-management software for landlords and agents in Nigeria. I built the product, almost entirely in TypeScript, then took the sales calls and onboarded the firms that piloted it. You could ask one AI assistant for a tenant or a month's finances, while another drafted replies to firms on WhatsApp. It handled people's rent, so every balance could be traced back to the payments behind it. It's offline now.</p></div></li>
   </ol>
 </section>
 
 <footer id="contact" class="foot"><canvas id="faceC" role="img" aria-label="Olaoluwa's portrait made from 1,200 dots"></canvas><div class="wrap"><h2>What does your team keep doing by hand?</h2><p>Send me the task and I'll tell you how I'd approach it. I'm open to full-time and contract work.</p>
-<div class="actions"><a class="btn" href="mailto:mate.olaoluwa@gmail.com">mate.olaoluwa@gmail.com</a><a class="link" href="https://www.linkedin.com/in/abiodunolaoluwa/">LinkedIn</a><a class="link" href="https://github.com/AbiodunOlaoluwa">GitHub</a></div>
-<p class="fine">That's 1,200 dots again. Every person and project in the search is made up, apart from the last person.</p></div></footer>
+<div class="actions"><a class="btn" href="mailto:mate.olaoluwa@gmail.com">mate.olaoluwa@gmail.com</a><a class="link" href="https://www.linkedin.com/in/abiodunolaoluwa/">LinkedIn</a><a class="link" href="https://github.com/AbiodunOlaoluwa">GitHub</a></div></div></footer>
 </main>
-<nav class="track" id="track" aria-label="Search progress"><span class="tdot" aria-hidden="true"></span><b id="tn">1,200</b><span id="tl">people</span><span class="tsteps"><a href="#plan">Plan</a><a href="#work">Sift</a><a href="#judge">Judge</a><a href="#ask">Ask</a><a href="#write">Write</a><a href="#found">Found</a></span></nav>
+<nav class="track" id="track" aria-label="Search progress"><span class="tdot" aria-hidden="true"></span><b id="tn">1,200</b><span id="tl">people</span><span class="tsteps"><a href="#plan">Plan</a><a href="#work">Sift</a><a href="#judge">Judge</a><a href="#ask">Ask</a><a href="#write">Write</a><a href="#found">Found</a></span><a class="nx" id="nx" href="#work">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13M6 12.5l6 6 6-6"/></svg></a></nav>
 <script src="game.js"></script>
 <script src="tools.js"></script>
+<script src="demos.js"></script>
 <script src="face.js"></script>
 <script src="search.js"></script>
 </body></html>

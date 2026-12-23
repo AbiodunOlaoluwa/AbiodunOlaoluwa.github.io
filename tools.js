@@ -1,4 +1,4 @@
-// Working samples of the tools. All people, projects and numbers here are invented.
+// Working samples of the tools. People and projects are invented. The planner uses real, anonymous results.
 (() => {
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
@@ -17,7 +17,7 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
   let W = 0, H = 0, kept = D, sel = null, raf = 0, seen = false, first = true, turn = 0, shown = 1200, timers = [];
   const bad = d => ai.checked && !ev.checked && d.near;
   function lay() {
-    const ph = 46, area = H - ph - 16; let cell = Math.min(40, Math.sqrt(W * area / Math.max(kept.length, 1))), cols;
+    const ph = 46, area = H - ph - 16; let cell = Math.min(62, Math.sqrt(W * area / Math.max(kept.length, 1))), cols;
     do { cols = Math.max(1, Math.floor((W - 48) / cell)); if (Math.ceil(kept.length / cols) * cell <= area) break; cell *= .97; } while (cell > 4);
     const rows = Math.ceil(kept.length / cols), oy = (area - rows * cell) / 2 + 10;
     kept.forEach((d, i) => { const row = i / cols | 0, n = row === rows - 1 ? kept.length - row * cols : cols; d.tx = (W - n * cell) / 2 + (i % cols + .5) * cell; d.ty = oy + (row + .5) * cell; d.tz = cell * .34; });
@@ -73,7 +73,7 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
   const S = () => window.SEARCH || {}, few = () => S().kept && S().kept < 1200;
   const Q = [
     ["How's the search going?", () => few() ? [`You started with 1,200 people, and you're down to ${S().kept.toLocaleString('en')}.`, S().judged ? `You've practised on ${S().judged}. The best match on your list is in Lagos, and they're worth writing to.` : "You haven't tried the practice profiles yet. Go back up and do those first."] : ["You haven't sifted anyone yet, so there are still 1,200 people to read.", 'Go back up and press "Run it all". It takes a few seconds.'], ["Your search, just now"]],
-    ['The best person is in Lagos. Will the hours work?', () => ["They should. Lagos is an hour ahead of London in winter and on the same time in summer.", 'Agree which hours you both need to be online before you make an offer.'], ['Remote hiring notes', 'Two project journals']],
+    ['The best person is in Lagos. Will the hours work?', () => ["They should. Lagos stays within an hour of UK time all year.", 'Agree which hours you both need to be online before you make an offer.'], ['Remote hiring notes', 'Two project journals']],
     ['The client wants to skip the first call. Have we dealt with this?', () => ['Twice. Both times the team kept some version of it.', 'One team cut the call to 15 minutes and only covered pay and notice. The other sent the client written answers instead.'], ['Two project journals', 'Client email, March']]
   ];
   const log = $('log'), btns = [], end = () => log.scrollTo({ top: log.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
@@ -107,17 +107,21 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
   paint();
 }
 
-/* 4. Planner: share of people who agreed to a first call on similar sample projects */
+/* 4. Planner. Real results from finished search sprints, rounded to the nearest 5% with no names, and everything from 30% up in one group: how many sprints saw each share of the
+   people contacted take a first call. lo, mid and hi mark the middle half and the middle sprint. */
 {
-  const S = [[4, 5, 6, 6, 7, 8, 9, 11, 12], [7, 9, 10, 11, 12, 13, 15, 17], [6, 7, 8, 9, 9, 11, 12, 14, 16]], per = $('per'), strip = $('strip'), pos = v => (v / 20 * 100) + '%';
-  const band = el('u'); strip.append(band); const dots = Array.from({ length: 9 }, () => { const i = el('i'); strip.append(i); return i; });
+  const S = [{lo:4,mid:6,hi:10,bins:[2,25,10,6,1,0,0]},{lo:6,mid:11,hi:16,bins:[0,3,3,2,2,0,0]},{lo:7,mid:11,hi:15,bins:[1,5,8,4,2,0,1]},{lo:11,mid:16,hi:20,bins:[0,2,4,3,4,2,2]}], NAME = ['software', 'hardware', 'sales and marketing', 'product and operations'];
+  const per = $('per'), strip = $('strip'), band = el('u'), pos = v => 8 + v / 30 * 84; strip.append(band);
+  const count = s => s.bins.reduce((x, y) => x + y), dots = Array.from({ length: Math.max(...S.map(count)) }, () => { const i = el('i'); strip.append(i); return i; });
   const go = () => {
-    const a = S[+document.querySelector('[name=role]:checked').value], n = +per.value, lo = a[Math.floor(a.length * .25)], hi = a[Math.ceil(a.length * .75) - 1];
-    dots.forEach((d, i) => { d.style.left = pos(a[Math.min(i, a.length - 1)]); });
-    band.style.left = pos(lo - .7); band.style.width = pos(hi - lo + 1.4);
-    per.style.setProperty('--f', (n - 10) / 90 * 100 + '%'); $('perO').textContent = n;
-    const c1 = Math.max(1, Math.round(n * lo / 100)), c2 = Math.max(c1, Math.round(n * hi / 100)), wk = Math.max(1, Math.round(20 / (n * (lo + hi) / 200)));
-    $('tell').textContent = `"Expect ${c1 === c2 ? 'about ' + c1 : c1 + ' to ' + c2} first call${c2 > 1 ? 's' : ''} a week. We should reach 20 in around ${wk} week${wk > 1 ? 's' : ''}."`;
+    const r = +document.querySelector('[name=role]:checked').value, s = S[r], n = +per.value; let k = 0;
+    s.bins.forEach((m, b) => { for (let j = 0; j < m; j++) { const row = Math.floor(j / 4), inRow = Math.min(4, m - row * 4), d = dots[k++]; d.style.opacity = 1; d.style.left = `calc(${pos(b * 5)}% + ${(j % 4 - (inRow - 1) / 2) * 11}px)`; d.style.bottom = 8 + row * 12 + 'px'; } });
+    for (; k < dots.length; k++) dots[k].style.opacity = 0;
+    const near = v => Math.round(v / 5) * 5; band.style.left = pos(near(s.lo)) - 7 + '%'; band.style.width = (near(s.hi) - near(s.lo)) / 30 * 84 + 14 + '%';
+    per.style.setProperty('--f', (n - 10) / 70 * 100 + '%'); $('perO').textContent = n;
+    $('basis').textContent = `${count(s)} ${NAME[r]} sprints. Most of them landed in the yellow part.`;
+    const c1 = Math.round(n * s.lo / 100), c2 = Math.max(1, Math.round(n * s.hi / 100)), wk = Math.max(1, Math.round(20 / (n * s.mid / 100)));
+    $('tell').textContent = `"Expect ${!c1 ? 'up to ' + c2 : c1 === c2 ? 'about ' + c1 : c1 + ' to ' + c2} first call${c2 > 1 ? 's' : ''} a week, and around ${wk} week${wk > 1 ? 's' : ''} to reach 20."`;
   };
   per.addEventListener('input', go); document.querySelectorAll('[name=role]').forEach(r => r.addEventListener('change', go)); go();
 }

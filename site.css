@@ -66,3 +66,5 @@ html{scroll-padding-top:1.5rem}body{--tan:#d9ab74}
 /* the general dl rules put labels in a narrow first column; the tools list sets its own layout */
 .stack dt,.stack dd{display:block;grid-column:auto}
 @media(max-width:880px){.stack div{display:block;padding:1rem 0}.stack dd{margin-top:.2rem}}
+.vg-b{align-items:center}.vg-b span{white-space:nowrap}
+@media(max-width:520px){.v-game{padding:.8rem}.vg-b{grid-template-columns:1fr 1.25fr 1fr;gap:.4rem;font-size:.9rem}.vg-b span{padding:.5rem .2rem;line-height:1.3}}

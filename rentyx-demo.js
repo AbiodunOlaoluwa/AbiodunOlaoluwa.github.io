@@ -5,7 +5,6 @@
   const busy = () => { if (document.getElementById('rx-bar')) return; const b = document.createElement('div'); b.id = 'rx-bar'; b.style.cssText = 'position:fixed;left:0;top:0;height:4px;width:100%;z-index:2147483647;background:#7c3aed;transform-origin:0 0'; document.body.append(b); b.animate([{ transform: 'scaleX(.05)' }, { transform: 'scaleX(.9)' }], { duration: 9000, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' }); };
   addEventListener('pageshow', () => document.getElementById('rx-bar')?.remove());
   const go = u => { busy(); location.assign(clean(u.pathname) + '/' + u.search); return new Promise(() => {}); };
-  let hit = 0; for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { hit = performance.now(); }, true);
   const FIXED = 1798039873769, skew = FIXED - Date.now(), RealDate = Date;
   window.Date = class extends RealDate { constructor(...a) { a.length ? super(...a) : super(RealDate.now() + skew); } static now() { return RealDate.now() + skew; } };
   try { if (navigator.serviceWorker) navigator.serviceWorker.register = () => new Promise(() => {}); } catch {}
@@ -44,7 +43,7 @@
       if (/auth\/|recovery|analytics|unread|presence/.test(u.pathname)) { const s = nearest(db, '', u); return s ? new Response(s.b, { status: 200, headers: { 'content-type': s.t } }) : json({}); }
       say(SAVE); return json({ error: SAVE, message: SAVE }, 403);
     }
-    if (h.get('rsc')) { u.searchParams.delete('_rsc'); if (clean(u.pathname) !== clean(location.pathname)) { if (h.get('next-router-prefetch') || !hit || performance.now() - hit > 1200) return new Response('', { status: 404 }); if (PAGES.includes(clean(u.pathname))) return go(u); say(GONE); return new Promise(() => { inflight--; }); } const s = nearest(db, 'rsc:', u) || nearest(db, 'pre:', u); if (s) return new Response(s.b, { status: 200, headers: { 'content-type': 'text/x-component' } }); if (!h.get('next-router-prefetch')) say(GONE); return h.get('next-router-prefetch') ? new Response('', { status: 404 }) : new Promise(() => {}); }
+    if (h.get('rsc')) { u.searchParams.delete('_rsc'); if (clean(u.pathname) !== clean(location.pathname)) { if (h.get('next-router-prefetch') || init.priority === 'low') return new Response('', { status: 404 }); if (PAGES.includes(clean(u.pathname))) return go(u); say(GONE); return new Promise(() => { inflight--; }); } const s = nearest(db, 'rsc:', u) || nearest(db, 'pre:', u); if (s) return new Response(s.b, { status: 200, headers: { 'content-type': 'text/x-component' } }); if (!h.get('next-router-prefetch')) say(GONE); return h.get('next-router-prefetch') ? new Response('', { status: 404 }) : new Promise(() => {}); }
     const s = nearest(db, '', u); if (!s) return json({ error: GONE }, 404);
     const term = (u.searchParams.get('q') || u.searchParams.get('search') || u.searchParams.get('query') || '').trim().toLowerCase();
     return new Response(term ? filter(s.b, term) : s.b, { status: 200, headers: { 'content-type': s.t } });

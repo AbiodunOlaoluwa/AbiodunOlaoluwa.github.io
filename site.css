@@ -63,3 +63,6 @@ html{scroll-padding-top:1.5rem}body{--tan:#d9ab74}
 @media(max-width:880px){.nums{grid-template-columns:1fr}.nums div,.nums div:nth-child(-n+2){grid-column:1}.res{padding:3.6rem 0}}
 .big-l{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.4;letter-spacing:-.015em;max-width:50rem;margin:0 0 2.4rem}.rt{width:100%;table-layout:fixed;border-collapse:collapse}.rt tr{border-top:2px solid var(--ink)}.rt th{font-size:1.3rem;text-align:left;vertical-align:top;padding:1.6rem 1rem 1.8rem 0;width:18%}.rt td{vertical-align:top;padding:1.3rem 1rem 1.8rem 0}.rt td b{display:block;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.1}.rt td span{display:block;max-width:12rem}.rt-n{margin:1rem 0 0}
 @media(max-width:880px){.rt,.rt tbody,.rt tr,.rt th,.rt td{display:block;width:auto}.rt tr{display:grid;grid-template-columns:1fr 1fr;padding-bottom:1rem}.rt th{grid-column:1/-1;padding:1.2rem 0 0}.rt td{padding:.8rem .8rem 0 0}}
+/* the general dl rules put labels in a narrow first column; the tools list sets its own layout */
+.stack dt,.stack dd{display:block;grid-column:auto}
+@media(max-width:880px){.stack div{display:block;padding:1rem 0}.stack dd{margin-top:.2rem}}

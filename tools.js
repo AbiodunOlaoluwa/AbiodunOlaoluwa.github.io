@@ -1,10 +1,11 @@
 // Working samples of the tools. People and projects are invented. The planner uses real, anonymous results.
 (() => {
+window.SEARCH ??= {};
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
 
 /* 1. Sift: 1,200 people, rules, then AI with or without evidence */
-{
+if ($('dots')) {
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const F = ['Ada', 'Ben', 'Chidi', 'Dana', 'Ebun', 'Femi', 'Grace', 'Hugo', 'Ines', 'Jide', 'Kemi', 'Leo', 'Mina', 'Noor', 'Ola', 'Priya'], L = ['Cole', 'Diaz', 'Eze', 'Ford', 'Gray', 'Hart', 'Ito', 'Jones', 'Khan', 'Lawal', 'Moss', 'Nash'];
   const GOOD = ['built a support assistant that a shop\'s customers use', 'automated invoices for three small firms with Claude', 'made a tool that sorts job applications for a recruiter', 'runs an AI search tool for a law firm'], NEAR = ['runs payroll at an AI company', 'sells ads for an AI startup', 'books travel for the team at an AI lab', 'handles billing at a chatbot company'];
@@ -69,12 +70,11 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 }
 
 /* 2. Bluey */
-{
-  const S = () => window.SEARCH || {}, few = () => S().kept && S().kept < 1200;
+if ($('log')) {
   const Q = [
-    ["How's the search going?", () => few() ? [`You started with 1,200 people, and you're down to ${S().kept.toLocaleString('en')}.`, S().judged ? `You've practised on ${S().judged}. The best match on your list is in Lagos, and they're worth writing to.` : "You haven't tried the practice profiles yet. Go back up and do those first."] : ["You haven't sifted anyone yet, so there are still 1,200 people to read.", 'Go back up and press "Run it all". It takes a few seconds.'], ["Your search, just now"]],
-    ['The best person is in Lagos. Will the hours work?', () => ["They should. Lagos stays within an hour of UK time all year.", 'Agree which hours you both need to be online before you make an offer.'], ['Remote hiring notes', 'Two project journals']],
-    ['The client wants to skip the first call. Have we dealt with this?', () => ['Twice. Both times the team kept some version of it.', 'One team cut the call to 15 minutes and only covered pay and notice. The other sent the client written answers instead.'], ['Two project journals', 'Client email, March']]
+    ['A client asked for a salary report. Have we done one before?', ['Yes, twice. The last one compared pay for similar roles in four cities.', 'It took two days, so agree the list of roles with the client before you start.'], ['Salary report', 'Project notes']],
+    ['What should I expect from a hardware search?', ['Around 1 in 10 people you contact should take a first call.', 'Hardware searches have usually needed a bigger list, so start with more profiles than you think you need.'], ['Results from past sprints']],
+    ['Can you email the client for me?', ["I can't send or change anything. I can write a draft for you to check and send."], ['How Bluey works']]
   ];
   const log = $('log'), btns = [], end = () => log.scrollTo({ top: log.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
   const bot = (ps, src) => { const b = el('div', 'bot'); ps.forEach(p => b.append(el('p', '', p))); if (src) { const s = el('div', 'src'); src.forEach(x => s.append(el('span', '', x))); b.append(s); } return b; };
@@ -84,13 +84,13 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
     b.addEventListener('click', () => {
       btns.forEach(x => x.disabled = true); log.append(el('div', 'me', q));
       const w = el('div', 'bot'), d = el('span', 'dotty'); d.append(el('i'), el('i'), el('i')); w.append(d); log.append(w); end();
-      setTimeout(() => { w.replaceWith(bot(a(), src)); btns.forEach(x => x.disabled = false); end(); }, calm ? 0 : 1100);
+      setTimeout(() => { w.replaceWith(bot(a, src)); btns.forEach(x => x.disabled = false); end(); }, calm ? 0 : 1100);
     });
   });
 }
 
 /* 3. Icebreakers. Text in [ ] is what the last round of feedback changed. */
-{
+if ($('line')) {
   const R = [
     ['Hi Olaoluwa, your impressive background really caught my eye!', 'You could send that to anyone. Say what they did.'],
     ['Hi Olaoluwa, your experience [delivering innovative AI solutions at Sourcing Sprints] is impressive!', "We don't talk like that. Keep it plain."],
@@ -109,7 +109,7 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 
 /* 4. Planner. Real results from finished search sprints, rounded to the nearest 5% with no names, and everything from 30% up in one group: how many sprints saw each share of the
    people contacted take a first call. lo, mid and hi mark the middle half and the middle sprint. */
-{
+if ($('per')) {
   const S = [{lo:4,mid:6,hi:10,bins:[2,25,10,6,1,0,0]},{lo:6,mid:11,hi:16,bins:[0,3,3,2,2,0,0]},{lo:7,mid:11,hi:15,bins:[1,5,8,4,2,0,1]},{lo:11,mid:16,hi:20,bins:[0,2,4,3,4,2,2]}], NAME = ['software', 'hardware', 'sales and marketing', 'product and operations'];
   const per = $('per'), strip = $('strip'), band = el('u'), pos = v => 8 + v / 30 * 84; strip.append(band);
   const count = s => s.bins.reduce((x, y) => x + y), dots = Array.from({ length: Math.max(...S.map(count)) }, () => { const i = el('i'); strip.append(i); return i; });
@@ -125,7 +125,4 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
   };
   per.addEventListener('input', go); document.querySelectorAll('[name=role]').forEach(r => r.addEventListener('change', go)); go();
 }
-
-/* Copy email */
-$('copy').addEventListener('click', async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText('mate.olaoluwa@gmail.com'); b.textContent = 'Copied'; } catch { b.textContent = 'Press and hold the address'; } setTimeout(() => b.textContent = 'Copy address', 1800); });
 })();

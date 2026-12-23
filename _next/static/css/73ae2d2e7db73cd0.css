@@ -1,0 +1,1 @@
+[data-offline-disabled=true]{opacity:.42!important;cursor:not-allowed!important;filter:grayscale(1)}[data-offline-unavailable],main[inert][data-online-only]{opacity:.45;filter:grayscale(1)}main[data-online-only]:has([data-offline-readable]){opacity:1;filter:none}[data-offline-draft]{scroll-margin-bottom:80px}

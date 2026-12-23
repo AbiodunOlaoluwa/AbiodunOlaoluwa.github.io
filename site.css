@@ -14,7 +14,7 @@ html{scroll-padding-top:1.5rem}body{--tan:#d9ab74}
 /* project cards */
 .work{padding:6.5rem 0 5rem}.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.25rem}
 .card{position:relative;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;grid-column:span 6;transition:transform .35s var(--ease)}
-.c-rentyx{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.c-bluey,.c-profile-game{grid-column:span 7}.c-profile-screening{grid-column:span 5}.c-whatsapp-assistant{grid-column:span 5}
+.c-rentyx{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.c-bluey,.c-outbound{grid-column:span 7}.c-lead-screening,.c-whatsapp-assistant{grid-column:span 5}.c-profile-game{grid-column:1/-1}
 .c-t{padding:2.2rem 2.2rem 1.6rem}.c-rentyx .c-t{padding:3rem 0 3rem 2.6rem;align-self:center}
 .kind{font-weight:600;font-size:1rem;opacity:.85}.card h3{font-size:clamp(1.7rem,2.7vw,2.3rem);margin:.3rem 0 .7rem}.c-rentyx h3{font-size:clamp(2.4rem,4.6vw,3.9rem);letter-spacing:-.04em}
 .card h3 a{text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0;z-index:1}.card h3 a:focus-visible{outline:none}.card:has(h3 a:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
@@ -41,7 +41,7 @@ html{scroll-padding-top:1.5rem}body{--tan:#d9ab74}
 .shots{display:grid;gap:3.5rem;margin-top:2.2rem}.shot{display:grid;grid-template-columns:1.9fr 1fr;gap:2.5rem;align-items:center;margin:0}.shot:nth-child(even) img{order:2}.shot img,.led img{width:100%;height:auto;border-radius:14px;border:1.5px solid var(--line)}.shot h3{font-size:1.5rem;margin-bottom:.4rem}.led .two{grid-template-columns:1fr 1.3fr;align-items:center}.led h2{margin-bottom:1rem}
 .nextp{display:block;text-decoration:none;padding:2.6rem 0}.nextp .wrap{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.nextp b{font-size:clamp(1.6rem,3.6vw,2.6rem);letter-spacing:-.03em}.nextp .ext{transition:transform .25s var(--ease)}@media(hover:hover){.nextp:hover .ext{transform:translateX(6px)}}
 .nextp.sun+main,.case .nextp.sun{border-bottom:3px solid var(--ink)}
-@media(max-width:1000px){.c-bluey,.c-profile-game,.c-profile-screening,.c-whatsapp-assistant{grid-column:1/-1}.c-rentyx{grid-template-columns:minmax(0,1fr)}.c-rentyx .c-t{padding:2.2rem 2.2rem 0}.c-rentyx .c-v{padding:1.8rem 0 0 2.2rem}.c-rentyx .c-v img{height:20rem}}
+@media(max-width:1000px){.c-bluey,.c-outbound,.c-lead-screening,.c-whatsapp-assistant{grid-column:1/-1}.c-rentyx{grid-template-columns:minmax(0,1fr)}.c-rentyx .c-t{padding:2.2rem 2.2rem 0}.c-rentyx .c-v{padding:1.8rem 0 0 2.2rem}.c-rentyx .c-v img{height:20rem}}
 @media(max-width:880px){
  .hero2{min-height:0;align-items:start;padding:5.6rem 0 1.6rem}.hero2 .wrap{display:flex;flex-direction:column}.h-s{order:3;margin-top:min(82vw,360px);justify-content:center;width:100%}.h-s button{padding:0 .6rem;font-size:.95rem}.h-s button:first-child{margin-left:0}
  .top nav a.mid{display:none}.sk,.two,.led .two,.shot,.stack div{grid-template-columns:minmax(0,1fr)}.shot:nth-child(even) img{order:0}.shot{gap:1rem}.stack div{gap:.1rem}.sk{gap:2rem}
@@ -56,3 +56,8 @@ html{scroll-padding-top:1.5rem}body{--tan:#d9ab74}
 @media(max-width:880px){.shot:nth-child(even){grid-template-columns:minmax(0,1fr)}}
 .facts div{display:block}
 .smp{margin-top:.8rem;font-size:.95rem}.night .smp{color:#c3cdee}
+.blue{background:var(--blue);color:#fff}.blue .smp{color:#dbe5ff}.ch.blue .btn{background:#fff;color:var(--ink)}
+@media(min-width:1001px){.c-profile-game{display:grid;grid-template-columns:1fr 1.2fr;align-items:center}.c-profile-game .c-v{margin:0;padding:2.2rem 2.2rem 2.2rem 0}}
+.res{padding:4.8rem 0}.res h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}.res+.cs{padding-top:4.8rem}.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:2.4rem 2rem;max-width:none;margin:0}.nums div{display:flex;flex-direction:column;grid-column:span 2}.nums div:nth-child(-n+2){grid-column:span 3}.nums dd{margin:0;font-size:clamp(2.6rem,5vw,4.2rem);font-weight:800;letter-spacing:-.045em;line-height:1}.nums dt{display:block;font-weight:400;font-size:1.12rem;margin-top:.5rem;max-width:20rem}.nums dt::before{content:none}
+.v-fun{gap:.8rem}
+@media(max-width:880px){.nums{grid-template-columns:1fr}.nums div,.nums div:nth-child(-n+2){grid-column:1}.res{padding:3.6rem 0}}

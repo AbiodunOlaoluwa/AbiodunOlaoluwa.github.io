@@ -14,6 +14,6 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
     if (move && on) wake(); };
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   new ResizeObserver(size).observe(c); new IntersectionObserver(e => { on = e[0].isIntersecting; if (e[0].intersectionRatio > .4) go = true; if (on) wake(); }, { threshold: [0, .4] }).observe(c);
-  const box = $('contact'); box.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; wake(); }); box.addEventListener('pointerleave', () => { mx = my = -999; wake(); });
+  const box = $('hero'); box.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; wake(); }); box.addEventListener('pointerleave', () => { mx = my = -999; wake(); });
 }
 })();

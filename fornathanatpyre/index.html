@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>How to tell when an agent is ready to run on its own</title><meta name="description" content="How I'd decide when each of Pyre AI's agents is ready to work on its own.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="page.css"></head>
+<body>
+<header class="top"><div class="w"><h1>How to tell when an agent is ready to run on its own</h1>
+<div class="intro"><p>Hi Nathan, I'm Ola. You tell clients that every agent starts supervised and earns its autonomy, the way a new hire would. I built and ran a WhatsApp agent that could send replies without me, so I've had to decide when that was safe. Here's how I'd handle it for your clients.</p>
+<p class="try">Imagine your Reactivation Agent has been with a roofing company for two weeks. Approve its next two messages and see what changes.</p></div></div></header>
+<main>
+<section class="w" aria-labelledby="dh"><h2 class="sr" id="dh">Try it</h2>
+<div class="app">
+ <div class="bar"><strong>Reactivation Agent</strong><span>Harbor Roofing</span><button type="button" id="reset">Start again</button></div>
+ <div class="jobs"><h3>Its jobs</h3><ul id="jobs"></ul></div>
+ <article class="card" id="card" aria-live="polite" tabindex="-1"></article>
+</div></section>
+
+<section class="w sec"><h2>The rules I'd build in</h2>
+<div class="rules">
+<div><h3>Give every job its own switch</h3><p>An agent might be very good at booking visits and still get prices wrong. With one switch for the whole agent, your client has to trust all of it or none of it.</p></div>
+<div><h3>Keep some jobs with a person</h3><p>Discounts, refunds and unhappy customers need a person, however good the agent gets. With mine, any draft that mentioned money was held for me, even if that kind of reply was allowed to send.</p></div>
+<div><h3>If it gets one wrong, turn approval back on</h3><p>Say it offers a customer the wrong day and they have to correct it. Someone should approve its visit times again until it's back to 20 in a row. Your client can open the message that caused it, and the agent keeps doing its other jobs in the meantime.</p></div>
+<div><h3>Don't pay to reply to a machine</h3><p>Over two days, 19 of the 34 replies my agent sent went to automatic "Thank you for contacting us" messages. I'd paid for the AI to write every one of them, and nobody was there to read them. Meta now charges for replies too, after the first 1,000 a month, so a busy client could pay twice for each one. I made mine check that a person had written the message before it called the AI.</p></div>
+</div></section>
+
+<section class="w sec two"><div><h2>Why 20 in a row?</h2></div><div><p>It's where I'd start for something like visit times. They come up often, and a wrong one is easy to put right. For a job where a mistake would cost your client more, I'd ask for a longer run. Either way, I'd agree the number with them before the agent goes live.</p></div></section>
+
+<section class="w sec two"><div><h2>Where this comes from</h2></div><div><p>I built a WhatsApp assistant that answered property firms, in a campaign that got 270 replies from 1,290 delivered messages. Each kind of reply had its own setting for whether it could send without me, and code checked every draft. If a draft failed a check, it waited for me with the reason beside it.</p><p>I set those rules myself. For Pyre I'd add the count, so your clients can see for themselves why an agent was trusted with a job.</p><p><a href="https://abiodunolaoluwa.github.io/work/whatsapp-assistant/">See the WhatsApp assistant</a></p></div></section>
+
+<section class="w sec"><h2>How it fits your 30-day install</h2>
+<ol class="weeks"><li><b>Week 1</b><p>We list every job the agent will do, and the owner tells us which ones should always go to a person.</p></li><li><b>Week 2</b><p>The agent writes the drafts and the team approves them, so each job starts building up its count.</p></li><li><b>Week 3</b><p>The jobs that reach 20 in a row can start sending on their own.</p></li><li><b>Week 4</b><p>The owner gets a short summary of what runs by itself, what still needs approval, and why.</p></li></ol></section>
+</main>
+<footer><div class="w"><div><h2>How do you decide today?</h2><p>I'd love to hear what you look for before you let an agent work on its own.</p></div><div class="fa"><a class="btn" href="mailto:mate.olaoluwa@gmail.com?subject=Pyre%20AI%20software%20engineer">Email me</a><a href="https://abiodunolaoluwa.github.io">See my work</a></div><p class="by">Ola Abiodun</p></div></footer>
+<script src="page.js"></script></body></html>

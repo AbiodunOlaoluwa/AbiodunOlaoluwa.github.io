@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>I put my own agent through your four questions</title><meta name="description" content="Four questions to settle before an agent goes live, answered for one I built and ran.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="page.css"></head>
+<body>
+<header class="top"><div class="w"><h1>I put my own agent through your four questions</h1>
+<div class="intro"><p>Hi Hugh, I'm Ola. In your October post, you said that before asking whether an agent works, a firm should write down what it can touch, what it must never reveal, who reviews its changes and what happens when it fails halfway. I built and ran a WhatsApp reply agent this year, so I tried them on it. One of my mistakes gave me a fifth to add.</p>
+<p class="try">Pick a message to see what the agent did, and which rule applied.</p></div></div></header>
+<main>
+<section class="w" aria-labelledby="dh"><h2 class="sr" id="dh">Try it</h2>
+<div class="app"><div class="bar"><strong>Reply agent</strong><span>Answering property firms</span></div>
+<div class="jobs pick" id="list" role="group" aria-label="Messages"></div><article class="card" id="card" aria-live="polite"></article></div></section>
+
+<section class="w sec"><h2>My answers</h2>
+<dl class="ans">
+<div><dt>What is it allowed to touch?</dt><dd>It could only write to people who were already in our CRM and had heard from us first. It sent between 7am and 10pm, and after six replies in one conversation it passed them to me.</dd></div>
+<div><dt>What must it never reveal?</dt><dd>Prices, phone numbers, or anything that wasn't in the facts I'd approved. Code read every draft for these, so the rule didn't depend on the AI remembering it.</dd></div>
+<div><dt>Who reviews what it does?</dt><dd>I did. When a draft failed a check, it waited for me with the reason beside it, so I could see what had gone wrong before I decided what to send.</dd></div>
+<div><dt>What happens if it fails halfway?</dt><dd>The best example I have is from Rentyx, the property software I built. If a payment came through twice because something was retried, the second one was recognised and nothing was recorded again.
+<div class="pay"><p><b>Flat 4, rent</b><span>£850</span></p><p>Times sent <b id="sent">1</b></p><p>Payments recorded <b>1</b></p><button type="button" id="again">Send it again</button><span id="said" role="status"></span></div></dd></div>
+<div class="five"><dt>Is there a person on the other end?</dt><dd>This is the one I'd add. Over two days, 19 of the 34 replies my agent sent went to automatic "Thank you for contacting us" messages. It had kept to the rules I'd given it, and I was paying for AI to write to machines. After that, it checked that a person had written the message before it called the AI.</dd></div>
+</dl></section>
+
+<section class="w sec two"><div><h2>How I'd use this with your clients</h2></div><div><p>I'd sit down with the firm and answer all five before writing any code, then turn each answer into a test. If someone changes the agent later, the tests show whether it still does what everyone agreed.</p><p>The page of answers can also go in the handover, so their own team knows what the agent can and can't do.</p><p><a href="https://abiodunolaoluwa.github.io/work/whatsapp-assistant/">See the WhatsApp assistant</a></p></div></section>
+</main>
+<footer><div class="w"><div><h2>Would you add the fifth?</h2><p>I'd love to hear which of these your clients find hardest to answer.</p></div><div class="fa"><a class="btn" href="mailto:mate.olaoluwa@gmail.com?subject=AI%20Engineer%20at%20AssumeAI">Email me</a><a href="https://abiodunolaoluwa.github.io">See my work</a></div><p class="by">Ola Abiodun</p></div></footer>
+<script src="page.js"></script></body></html>

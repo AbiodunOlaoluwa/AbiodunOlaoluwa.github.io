@@ -4,24 +4,24 @@
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="plan.css"></head>
 <body>
 <header class="top"><div class="w"><h1>Outreach Reply Manager, live in 14&nbsp;days</h1>
-<p>Hi Ned, I'm Ola. I built and ran <a href="/work/outbound/">a system like this</a> on a WhatsApp campaign that got 270 replies from 1,290 delivered messages. Here's how I'd ship one to your agencies, including what went wrong with mine.</p><p class="try">I made this working front end for the plan. Approve Hannah's reply, or open Marcus to see a draft held over a price nobody approved.</p></div></header>
+<p>Hi Ned, I'm Ola. I built and ran <a href="/work/outbound/">a system like this</a> on a WhatsApp campaign that got 270 replies from 1,290 delivered messages. Here's how I'd ship one to your agencies, including what went wrong with mine.</p><p class="try">This is how it could look a few weeks in. Try approving <button type="button" data-go="1">Hannah's reply</button>, see why <button type="button" data-go="2">Marcus's draft</button> is on hold, or read the one it <button type="button" data-go="9">sent to Grace</button> on its own.</p></div></header>
 <main>
 <section class="demo" aria-labelledby="dh"><div class="w"><h2 class="sr" id="dh">The reply inbox</h2>
 <div class="app" id="app">
- <div class="bar"><strong>Replies</strong><label class="cl"><span class="sr">Client</span><select id="client"><option value="">All clients</option><option>Fernhill Interiors</option><option>Tidewater Payroll</option></select></label><span class="mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Someone approves every reply</span></span></div>
+ <div class="bar"><strong>Replies</strong><label class="cl"><span class="sr">Client</span><select id="client"><option value="">All clients</option><option>Fernhill Interiors</option><option>Tidewater Payroll</option></select></label><span class="mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Simple questions send on their own</span></span></div>
  <nav class="fil" id="fil" aria-label="Sort by what they want"></nav>
  <div class="list" id="list"></div>
  <article class="det" id="det" aria-live="polite" tabindex="-1"></article>
 </div>
 </div></section>
 
-<section class="w sec"><h2>What I'd put in place first</h2>
-<div class="chk" id="chk">
- <div><h3>Mine answered robots</h3><p>Over two days, 19 of its 34 replies went to automatic "Thank you for contacting us" messages. So I made code check that a person wrote the message before the AI writes anything.</p><button type="button" data-go="3">See an automatic reply</button></div>
- <div><h3>AI can promise things nobody agreed to</h3><p>Ask it for a price or a discount and it may make one up. Every figure has to match the client's approved facts, and every time has to be free in their calendar, or the draft is held.</p><button type="button" data-go="2">See a held draft</button></div>
- <div><h3>"Stop" has to work the first time</h3><p>I'd save the request before anything else runs. After that, nothing can be sent to that person, whether it's automated or typed by hand.</p><button type="button" data-go="6">See a stop request</button></div>
- <div><h3>Mine ran on old instructions</h3><p>They grew too large to load, so it carried on with an older copy. So I made it report which version it was using. Here every draft shows its version, and I'd add an alert if a client falls behind.</p><button type="button" data-go="4">See the version on a draft</button></div>
-</div></section>
+<section class="w sec"><h2>Four questions before any reply goes out</h2><p class="in">The AI writes the reply, but ordinary code decides what happens to it.</p>
+<ol class="qs">
+ <li><h3>Did a person write this?</h3><p>Mine didn't check at first. Over two days, 19 of the 34 replies it sent went to automatic "Thank you for contacting us" messages. I changed it so those get no reply at all.</p><span class="tag">Automatic</span></li>
+ <li><h3>Have they asked us to stop?</h3><p>If they have, that gets saved before anything else happens. Nobody can message them again after that, even by hand.</p><span class="tag stop">Asked to stop</span></li>
+ <li><h3>Is everything in it true?</h3><p>Prices, discounts and timescales have to match what the client has approved, and any time it offers has to be free in their calendar. If something doesn't match, a person gets the draft and the reason.</p><span class="tag held">Held</span></li>
+ <li><h3>Is it sure enough to send?</h3><p>A simple question with an approved answer can go out on its own. Calls, and anything it's less sure about, wait for someone to approve them.</p><span class="tag sent">Sent by AI</span></li>
+</ol></section>
 
 <section class="w sec"><h2>The first 14 days</h2><p class="in">Your audit takes the first week. If it starts on a Monday, that leaves five working days for the build, so I'd begin with one client's campaign.</p>
 <ol class="days">
@@ -30,7 +30,7 @@
  <li><b>Day 9</b><h3>Sort old replies</h3><p>Sort last month's replies by what people wanted, and have the team tell me what it got wrong.</p></li>
  <li><b>Day 10</b><h3>Drafts and booking</h3><p>Learn the client's voice from replies they've sent, check every figure, and only offer times that are free.</p></li>
  <li><b>Day 11</b><h3>Test it with them</h3><p>Join a call while the team works through that morning's replies, and fix what slows them down.</p></li>
- <li class="live"><b>Day 12</b><h3>Go live</h3><p>A person approves every reply. Once most drafts go out unchanged, the simple ones can send on their own.</p></li>
+ <li class="live"><b>Day 12</b><h3>Go live</h3><p>A person approves every reply at first. Once most go out unchanged, simple questions can send on their own.</p></li>
 </ol></section>
 
 <section class="w sec"><h2>How we'd know it's worth it</h2><p class="in">I'd check these every week against the numbers from your audit.</p>

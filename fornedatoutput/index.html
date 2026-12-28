@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Outreach Reply Manager, live in 14 days</title><meta name="description" content="How I'd ship Outreach Reply Manager to one of Output's agencies.">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="plan.css"></head>
+<body>
+<header class="top"><div class="w"><h1>Outreach Reply Manager, live in 14&nbsp;days</h1>
+<p>Hi Ned, I'm Ola. I built and ran <a href="/work/outbound/">a system like this</a> on a WhatsApp campaign that got 270 replies from 1,290 delivered messages. Here's how I'd ship one to your agencies, including what went wrong with mine.</p><p class="try">I made this working front end for the plan. Approve Hannah's reply, or open Marcus to see a draft held over a price nobody approved.</p></div></header>
+<main>
+<section class="demo" aria-labelledby="dh"><div class="w"><h2 class="sr" id="dh">The reply inbox</h2>
+<div class="app" id="app">
+ <div class="bar"><strong>Replies</strong><label class="cl"><span class="sr">Client</span><select id="client"><option value="">All clients</option><option>Fernhill Interiors</option><option>Tidewater Payroll</option></select></label><span class="mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Someone approves every reply</span></span></div>
+ <nav class="fil" id="fil" aria-label="Sort by what they want"></nav>
+ <div class="list" id="list"></div>
+ <article class="det" id="det" aria-live="polite" tabindex="-1"></article>
+</div>
+</div></section>
+
+<section class="w sec"><h2>What I'd put in place first</h2>
+<div class="chk" id="chk">
+ <div><h3>Mine answered robots</h3><p>Over two days, 19 of its 34 replies went to automatic "Thank you for contacting us" messages. So I made code check that a person wrote the message before the AI sees it.</p><button type="button" data-go="3">See an automatic reply</button></div>
+ <div><h3>AI can promise things nobody agreed to</h3><p>Ask it for a price or a discount and it may make one up. Every figure has to match the client's approved facts, and every time has to be free in their calendar, or the draft is held.</p><button type="button" data-go="2">See a held draft</button></div>
+ <div><h3>"Stop" has to work the first time</h3><p>The request is saved before anything else runs. After that, nothing can be sent to that person, whether it's automated or typed by hand.</p><button type="button" data-go="6">See a stop request</button></div>
+ <div><h3>Mine ran on old instructions</h3><p>They grew too large to load, so it carried on with an older copy. Each draft should show which version wrote it, with an alert if a client falls behind.</p><button type="button" data-go="4">See the version on a draft</button></div>
+</div></section>
+
+<section class="w sec"><h2>The first 14 days</h2><p class="in">Your audit takes the first week. If it starts on a Monday, that leaves five working days for the build, so I'd begin with one client's campaign.</p>
+<ol class="days">
+ <li class="aud"><b>Days 1 to 7</b><h3>Your audit</h3><p>I'd want four things from it: where replies arrive, who answers them, how long that takes, and what they're allowed to promise.</p></li>
+ <li><b>Day 8</b><h3>Connect and filter</h3><p>Connect the inbox and calendar, then pull out automatic replies and stop requests. Nothing sends yet.</p></li>
+ <li><b>Day 9</b><h3>Sort old replies</h3><p>Sort last month's replies by what people wanted, and have the team tell me what it got wrong.</p></li>
+ <li><b>Day 10</b><h3>Drafts and booking</h3><p>Learn the client's voice from replies they've sent, check every figure, and only offer times that are free.</p></li>
+ <li><b>Day 11</b><h3>Test it with them</h3><p>Join a call while the team works through that morning's replies, and fix what slows them down.</p></li>
+ <li class="live"><b>Day 12</b><h3>Go live</h3><p>A person approves every reply. Next sprint, the simple ones can start sending on their own.</p></li>
+</ol></section>
+
+<section class="w sec"><h2>How we'd know it's worth it</h2><p class="in">I'd check these every week against the numbers from your audit.</p>
+<dl class="met"><div><dt>Hours saved</dt><dd>Minutes per reply before and after, times the number of replies.</dd></div><div><dt>Drafts sent unchanged</dt><dd>If most need editing, the voice or the facts need work.</dd></div><div><dt>Interested people missed</dt><dd>I'd read a sample myself each week to catch any.</dd></div><div><dt>Wait for a first answer</dt><dd>How long someone who wants a call waits to hear back.</dd></div></dl></section>
+</main>
+<footer><div class="w"><div><h2>What would you do differently?</h2><p>I'd love to hear what you'd change, and what your agencies ask for most.</p></div><div class="fa"><a class="btn" href="mailto:mate.olaoluwa@gmail.com?subject=Outreach%20Reply%20Manager">Email me</a><a href="https://www.linkedin.com/in/abiodunolaoluwa/">LinkedIn</a></div><p class="by">Ola Abiodun</p></div></footer>
+<script src="plan.js"></script></body></html>
